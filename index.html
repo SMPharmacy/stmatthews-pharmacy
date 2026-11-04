@@ -20,20 +20,23 @@
   gtag("js", new Date());
   gtag("config", "AW-18540967740");
 </script>
-<title>St Matthew's Pharmacy | NHS Pharmacy in Leicester</title>
-<meta name="description" content="St Matthew's Pharmacy is an independent NHS pharmacy on Malabar Road, Leicester. Travel clinic, NHS Pharmacy First, free prescription delivery and more.">
+<title>St Matthew's Pharmacy | NHS & Private Care, Leicester</title>
+<meta name="description" content="Your independent NHS and private pharmacy on Malabar Road, Leicester. Prescriptions, Pharmacy First, travel jabs, ear wax removal and more. Book online.">
 <link rel="canonical" href="https://stmatthewspharmacy.co.uk/">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="St Matthew's Pharmacy">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://stmatthewspharmacy.co.uk/">
-<meta property="og:title" content="St Matthew's Pharmacy | NHS Pharmacy in Leicester">
-<meta property="og:description" content="St Matthew's Pharmacy is an independent NHS pharmacy on Malabar Road, Leicester. Travel clinic, NHS Pharmacy First, free prescription delivery and more.">
+<meta property="og:title" content="St Matthew's Pharmacy | NHS & Private Care, Leicester">
+<meta property="og:description" content="Your independent NHS and private pharmacy on Malabar Road, Leicester. Prescriptions, Pharmacy First, travel jabs, ear wax removal and more. Book online.">
 <meta property="og:image" content="https://stmatthewspharmacy.co.uk/images/og-image.jpg">
+<meta property="og:image:alt" content="St Matthew's Pharmacy, Leicester">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/logo-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Marks that JS is available, before first paint, so the reveal animation
@@ -43,6 +46,54 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="preload" as="image" href="/images/services/travel-vaccinations.webp" imagesrcset="/images/services/travel-vaccinations-760.webp 760w, /images/services/travel-vaccinations.webp 1280w" imagesizes="100vw" fetchpriority="high">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Pharmacy",
+      "@id": "https://stmatthewspharmacy.co.uk/#pharmacy",
+      "name": "St Matthew's Pharmacy",
+      "image": "https://stmatthewspharmacy.co.uk/images/logo-lockup.svg",
+      "url": "https://stmatthewspharmacy.co.uk/",
+      "telephone": "+44 116 360 2000",
+      "email": "info@stmatthewspharmacy.co.uk",
+      "priceRange": "££",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "44 Malabar Road",
+        "addressLocality": "Leicester",
+        "postalCode": "LE1 2PD",
+        "addressCountry": "GB"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Leicester"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "13:00"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -102,6 +153,7 @@
         <ul class="dropdown">
           <li><a href="services.html#ear-wax">Ear Wax Removal</a></li>
           <li><a href="services.html#weight-loss">Weight Loss Service</a></li>
+          <li><a href="hair-loss-clinic.html">Hair Loss Clinic</a></li>
           <li><a href="services.html#b12">Vitamin B12 Injection Service</a></li>
           <li><a href="services.html#blood-pressure">Free NHS Blood Pressure Checks</a></li>
           <li><a href="services.html#contraception">Contraception Service</a></li>
@@ -388,6 +440,21 @@
 
       <article class="card reveal">
         <div class="card-media">
+          <span class="tag">Private</span>
+          <img src="/images/services/hair-loss-clinic.webp" alt="Hair loss consultation at St Matthew's Pharmacy in Leicester" loading="lazy" width="1280" height="853">
+        </div>
+        <div class="card-body">
+          <h3>Hair Loss Clinic</h3>
+          <p>A pharmacist prescriber-led clinic for men and women in Leicester — confidential consultation, with treatment where clinically appropriate.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-cal-link="muhammad-rashid-iuqr9o/hair-loss-consultation" data-cal-config='{"layout":"month_view"}'>Book now</button>
+            <a class="btn btn-ghost btn-sm" href="hair-loss-clinic.html">Read More<span class="sr-only"> about the Hair Loss Clinic</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
           <span class="tag">NHS &amp; Private</span>
           <img src="/images/services/contraception.webp" alt="Contraception consultation" loading="lazy" width="1280" height="853">
         </div>
@@ -625,6 +692,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="hair-loss-clinic.html">Hair Loss Clinic</a></li>
           <li><a href="travel-clinic.html">Travel Clinic</a></li>
           <li><a href="pharmacy-first.html">Pharmacy First</a></li>
           <li><a href="prescriptions.html">Prescriptions</a></li>
@@ -679,6 +747,7 @@
 
     </div>
 
+    <p class="footer-urgent">For urgent medical help call <a href="tel:111">111</a>, or <a href="tel:999">999</a> in an emergency.</p>
     <div class="footer-bottom">
       <span>&copy; <span class="js-year">2026</span> St Matthew's Pharmacy. All rights reserved.</span>
       <div class="footer-legal">

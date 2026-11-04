@@ -199,13 +199,103 @@
      Accordions
      ---------------------------------------------------------------------- */
   function initAccordions() {
+    function setOpen(btn, panel, open) {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('open', open);
+      panel.setAttribute('aria-hidden', String(!open));
+    }
     document.querySelectorAll('.acc-btn').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      // Sync initial state (closed unless the markup marks it expanded).
+      setOpen(btn, panel, btn.getAttribute('aria-expanded') === 'true');
       btn.addEventListener('click', function () {
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        if (!panel) return;
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        panel.classList.toggle('open', !open);
+        var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+        // Single-open: within a [data-acc-single] group, close the others first.
+        var group = btn.closest('[data-acc-single]');
+        if (group && willOpen) {
+          group.querySelectorAll('.acc-btn[aria-expanded="true"]').forEach(function (other) {
+            if (other === btn) return;
+            var op = document.getElementById(other.getAttribute('aria-controls'));
+            if (op) setOpen(other, op, false);
+          });
+        }
+        setOpen(btn, panel, willOpen);
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Floating WhatsApp chat button (every page, with a page-aware message)
+     ---------------------------------------------------------------------- */
+  function initWhatsApp() {
+    if (document.querySelector('.wa-float')) return;
+    var p = (location.pathname || '').toLowerCase();
+    var msg = "Hi, I'd like some information please";
+    if (p.indexOf('weight-loss') !== -1) msg = "Hi, I'm interested in the weight management service";
+    else if (p.indexOf('hair-loss') !== -1 || p.indexOf('male-pattern-hair-loss') !== -1) msg = "Hi, I'm interested in the hair loss clinic";
+    var a = document.createElement('a');
+    a.className = 'wa-float';
+    a.href = 'https://wa.me/447570019896?text=' + encodeURIComponent(msg);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Chat with us on WhatsApp');
+    a.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.26-.13-1.5-.74-1.73-.82s-.4-.13-.57.13-.65.82-.8.99-.3.19-.55.06a6.7 6.7 0 0 1-2-1.23 7.4 7.4 0 0 1-1.36-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.14.16-.24.25-.4a.46.46 0 0 0 0-.44c-.06-.13-.57-1.37-.78-1.87s-.41-.43-.57-.44h-.48a.93.93 0 0 0-.67.31A2.82 2.82 0 0 0 5.8 9.4a4.9 4.9 0 0 0 1.03 2.6 11.2 11.2 0 0 0 4.3 3.8c.6.26 1.07.42 1.44.54a3.46 3.46 0 0 0 1.58.1c.48-.07 1.5-.61 1.71-1.2s.21-1.1.15-1.2-.23-.17-.48-.3z"/></svg>' +
+      '<span class="wa-float-label">Chat with us</span>';
+    document.body.appendChild(a);
+  }
+
+  /* ----------------------------------------------------------------------
+     FAQ tabbed categories
+     ---------------------------------------------------------------------- */
+  function initFaqTabs() {
+    document.querySelectorAll('.faq-tabs').forEach(function (wrap) {
+      var tabs = wrap.querySelectorAll('.faq-tab');
+      if (!tabs.length) return;
+      function show(tab) {
+        tabs.forEach(function (t) {
+          var sel = t === tab;
+          t.setAttribute('aria-selected', String(sel));
+          t.tabIndex = sel ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !sel;
+        });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { show(tab); });
+        tab.addEventListener('keydown', function (e) {
+          var n = null;
+          if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (n) { e.preventDefault(); n.focus(); show(n); }
+        });
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Interactive hair-loss scales (Norwood / Ludwig)
+     ---------------------------------------------------------------------- */
+  function initScales() {
+    document.querySelectorAll('.scale').forEach(function (scale) {
+      var stages = scale.querySelectorAll('.scale-stage');
+      if (!stages.length) return;
+      var nameEl = scale.querySelector('.scale-detail-name');
+      var descEl = scale.querySelector('.scale-detail-desc');
+      function select(btn) {
+        stages.forEach(function (s) { s.setAttribute('aria-pressed', String(s === btn)); });
+        if (nameEl) nameEl.textContent = btn.getAttribute('data-name');
+        if (descEl) descEl.textContent = btn.getAttribute('data-desc');
+      }
+      stages.forEach(function (btn) {
+        btn.addEventListener('click', function () { select(btn); });
+        btn.addEventListener('keydown', function (e) {
+          var i = Array.prototype.indexOf.call(stages, btn), n = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { n = stages[Math.min(i + 1, stages.length - 1)]; }
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { n = stages[Math.max(i - 1, 0)]; }
+          if (n) { e.preventDefault(); n.focus(); select(n); }
+        });
       });
     });
   }
@@ -848,6 +938,9 @@
     initNav();
     initSlider();
     initAccordions();
+    initWhatsApp();
+    initFaqTabs();
+    initScales();
     initHours();
     initReveal();
     initImageFallback();
