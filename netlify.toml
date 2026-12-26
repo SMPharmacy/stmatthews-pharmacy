@@ -16,6 +16,40 @@
   to = "/services.html"
   status = 200
 
+# Period delay page is served at a clean, medicine-name-free URL.
+[[redirects]]
+  from = "/period-delay-leicester"
+  to = "/period-delay-leicester.html"
+  status = 200
+
+# Acid reflux / heartburn clinic — clean, medicine-name-free URL.
+[[redirects]]
+  from = "/acid-reflux-treatment-leicester"
+  to = "/acid-reflux-treatment-leicester.html"
+  status = 200
+
+# Private blood tests — clean URL.
+[[redirects]]
+  from = "/blood-tests"
+  to = "/blood-tests.html"
+  status = 200
+
+# Men's Health section — clean, medicine-name-free URLs.
+[[redirects]]
+  from = "/mens-health-leicester"
+  to = "/mens-health-leicester.html"
+  status = 200
+
+[[redirects]]
+  from = "/erectile-dysfunction-treatment-leicester"
+  to = "/erectile-dysfunction-treatment-leicester.html"
+  status = 200
+
+[[redirects]]
+  from = "/premature-ejaculation-treatment-leicester"
+  to = "/premature-ejaculation-treatment-leicester.html"
+  status = 200
+
 [[redirects]]
   from = "/pharmacy-first"
   to = "/pharmacy-first.html"
@@ -40,6 +74,32 @@
   from = "/contact"
   to = "/contact.html"
   status = 200
+
+# Merged duplicate pages (2026-12): the old "-info" pages were folded into the
+# main service pages. 301 both the .html and clean forms to the canonical page.
+[[redirects]]
+  from = "/travel-vaccinations-info.html"
+  to = "/travel-clinic.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/travel-vaccinations-info"
+  to = "/travel-clinic.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pharmacy-first-info.html"
+  to = "/pharmacy-first.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pharmacy-first-info"
+  to = "/pharmacy-first.html"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"

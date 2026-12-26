@@ -508,6 +508,18 @@ p { margin: 0 0 1.1em; }
 .page-banner--photo .crumb { color: rgba(255,255,255,.65); }
 .page-banner--photo .crumb a { color: rgba(255,255,255,.85); }
 .page-banner--photo .crumb a:hover { color: var(--green); }
+/* Outline (ghost) buttons sit on a dark photo here, so the default charcoal
+   --white text token is invisible. Force white text + a white border, with a
+   clear hover that brightens the border and adds a faint fill. */
+.page-banner--photo .btn-ghost {
+  border-color: rgba(255,255,255,.7);
+  color: #FFFFFF;
+}
+.page-banner--photo .btn-ghost:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background: rgba(255,255,255,.14);
+}
 
 @media (max-width: 720px) {
   /* Narrow screens put text across the full width, so the left-weighted gradient
@@ -516,7 +528,9 @@ p { margin: 0 0 1.1em; }
     padding: 76px 0;
     background-image:
       linear-gradient(rgba(14,14,14,.72), rgba(14,14,14,.72)),
-      var(--banner-img, url('/images/services/travel-clinic-hero.webp'));
+      /* A page may supply a lighter, narrower mobile image via --banner-img-sm;
+         pages without one fall back to the full --banner-img, unchanged. */
+      var(--banner-img-sm, var(--banner-img, url('/images/services/travel-clinic-hero.webp')));
   }
   .page-banner--photo .lead { max-width: none; }
 }
@@ -926,16 +940,22 @@ td:first-child { color: var(--white); font-weight: 600; }
 .scale-variants-note { font-size: .85rem; color: var(--grey); margin: 2px 0 10px; max-width: 62ch; }
 
 /* Meet your pharmacist */
-.pharmacist { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; margin-top: 36px; }
-.pharmacist-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--black-soft); display: block; box-shadow: var(--card-shadow); }
-.pharmacist-name { margin: 0 0 .15em; font-size: 1.5rem; font-weight: 700; color: var(--white); }
-.pharmacist-role { margin: 0 0 1em; color: var(--green-ink); font-weight: 600; }
+.pharmacist { max-width: 760px; margin: 32px auto 0; background: var(--black-soft); border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: var(--radius-lg); padding: 30px 34px; box-shadow: var(--card-shadow); }
+.pharmacist-head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.pharmacist-mono { flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%; background: var(--green-glow); border: 2px solid var(--green); color: var(--green-ink); font-weight: 700; font-size: 1.2rem; letter-spacing: .03em; display: inline-flex; align-items: center; justify-content: center; }
+.pharmacist-name { margin: 0 0 .12em; font-size: 1.5rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+.pharmacist-role { margin: 0; color: var(--green-ink); font-weight: 600; }
 .pharmacist-badges { list-style: none; padding: 0; margin: 0 0 1.2em; display: flex; flex-wrap: wrap; gap: 8px; }
-.pharmacist-badges li, .pharmacist-badges a { display: inline-flex; align-items: center; gap: .4em; background: var(--green-glow); border: 1px solid var(--green); color: var(--green-ink); border-radius: 999px; padding: 5px 13px; font-size: .8rem; font-weight: 600; text-decoration: none; }
-.pharmacist-badges a:hover { background: var(--green); color: #0E0E0E; }
-.pharmacist-bio { color: var(--grey); margin: 0 0 1em; }
-.pharmacist-langs { color: var(--grey); font-size: .9rem; margin: 0 0 1.3em; }
-@media (max-width: 760px) { .pharmacist { grid-template-columns: 1fr; gap: 24px; } }
+.pharmacist-badges li { display: inline-flex; align-items: center; gap: .4em; background: var(--green-glow); border: 1px solid var(--green); color: var(--green-ink); border-radius: 999px; padding: 5px 13px; font-size: .8rem; font-weight: 600; }
+.pharmacist-badges li a { display: inline-flex; align-items: center; gap: .4em; color: inherit; text-decoration: none; }
+.pharmacist-badges li a:hover { text-decoration: underline; }
+.pharmacist-bio { color: var(--grey); margin: 0 0 1.3em; max-width: 60ch; }
+@media (max-width: 760px) {
+  .pharmacist { padding: 24px 20px; margin-top: 24px; }
+  .pharmacist-head { gap: 14px; margin-bottom: 16px; }
+  .pharmacist-mono { width: 52px; height: 52px; font-size: 1.05rem; }
+  .pharmacist-name { font-size: 1.3rem; }
+}
 
 /* ---- Hair loss clinic page ---- */
 .hero-checklist { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -976,9 +996,11 @@ td:first-child { color: var(--white); font-weight: 600; }
 /* Standout treatment-option cards */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-#treatment-options { scroll-margin-top: 96px; }
+#treatment-options, #treatment-option { scroll-margin-top: 96px; }
 
 .tx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; align-items: stretch; }
+/* Single-option variant: one centred card instead of a half-width one. */
+.tx-grid--single { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .tx-card { display: flex; flex-direction: column; background: var(--black-soft); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; }
 .tx-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0, 0, 0, .16); }
 .tx-card-head { background: var(--green-dark); padding: 20px 26px; }
